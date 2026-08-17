@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nutria — comida gostosa, equilibrada e com preço justo.">
+  <title>Nutria — comida que combina com você</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>🔥 Ofertas de hoje</span>
+      <span>Entrega grátis em pedidos acima de R$ 35</span>
+      <button class="top-link" id="addressBtn">📍 Escolher endereço</button>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark">N</span>
+        <span>nutria</span>
+      </a>
+
+      <div class="search">
+        <span>⌕</span>
+        <input id="searchInput" type="search" placeholder="Buscar pratos, restaurantes ou ingredientes...">
+        <kbd>Ctrl K</kbd>
+      </div>
+
+      <nav class="nav">
+        <a href="#home">Início</a>
+        <a href="#restaurants">Restaurantes</a>
+        <a href="#offers">Ofertas</a>
+        <button class="login-btn" id="loginBtn">Entrar</button>
+        <button class="cart-btn" id="cartBtn">
+          🛒 <span>Cesta</span><b id="cartCount">0</b>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> COMIDA BOA SEM COMPLICAÇÃO</div>
+          <h1>Seu prato favorito,<br><em>do seu jeito.</em></h1>
+          <p>Escolha entre refeições equilibradas, lanches, bowls e sobremesas. Preços justos, entrega rápida e tudo em um só lugar.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#restaurants">Explorar cardápio <span>→</span></a>
+            <button class="btn ghost" id="locationHeroBtn">📍 Ver restaurantes perto</button>
+          </div>
+          <div class="hero-trust">
+            <div><strong>4,8/5</strong><span>avaliação média</span></div>
+            <i></i>
+            <div><strong>30 min</strong><span>tempo médio</span></div>
+            <i></i>
+            <div><strong>+2 mil</strong><span>pedidos felizes</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-orbit orbit-1"></div>
+          <div class="hero-orbit orbit-2"></div>
+          <div class="hero-photo">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=85" alt="Bowl saudável com legumes e grãos">
+          </div>
+          <div class="float-card rating-card">
+            <span class="mini-icon">★</span>
+            <div><strong>4,9</strong><small>Excelente!</small></div>
+          </div>
+          <div class="float-card delivery-card">
+            <span class="mini-icon">⚡</span>
+            <div><strong>Entrega rápida</strong><small>chega quentinho</small></div>
+          </div>
+          <div class="ingredient ingredient-1">🥑</div>
+          <div class="ingredient ingredient-2">🍓</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-categories">
+      <div class="container">
+        <div class="section-heading compact">
+          <div>
+            <span class="eyebrow">ESCOLHA POR CATEGORIA</span>
+            <h2>O que você está com vontade?</h2>
+          </div>
+        </div>
+        <div class="category-row" id="categoryRow"></div>
+      </div>
+    </section>
+
+    <section class="offers" id="offers">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">OFERTAS DO DIA</span>
+            <h2>Preço bom também alimenta.</h2>
+          </div>
+          <button class="text-btn" id="showAllOffers">Ver todas <span>→</span></button>
+        </div>
+        <div class="offer-banner">
+          <div class="offer-copy">
+            <span class="offer-tag">NUTRIA CLUB</span>
+            <h3>R$ 10 OFF no seu primeiro pedido</h3>
+            <p>Use o cupom <strong>BEMVINDO10</strong> em pedidos a partir de R$ 30.</p>
+            <button class="btn dark" id="copyCoupon">Copiar cupom</button>
+          </div>
+          <div class="offer-art">
+            <div class="plate">🥗</div>
+            <span class="burst">-10<br><small>OFF</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="restaurants" id="restaurants">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">PERTINHO DE VOCÊ</span>
+            <h2>Escolhas da comunidade</h2>
+            <p class="section-subtitle">Restaurantes bem avaliados, com preços que cabem no bolso.</p>
+          </div>
+          <div class="sort-wrap">
+            <label for="sortSelect">Ordenar</label>
+            <select id="sortSelect">
+              <option value="recommended">Recomendados</option>
+              <option value="rating">Melhor avaliação</option>
+              <option value="price">Menor preço</option>
+              <option value="delivery">Entrega mais rápida</option>
+            </select>
+          </div>
+        </div>
+        <div class="restaurant-grid" id="restaurantGrid"></div>
+        <div class="empty-state hidden" id="emptyState">
+          <div>🔎</div>
+          <h3>Nada encontrado</h3>
+          <p>Tente buscar por outro prato, categoria ou restaurante.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="why">
+      <div class="container why-grid">
+        <div>
+          <span class="eyebrow">POR QUE NUTRIA?</span>
+          <h2>Comer bem ficou mais simples.</h2>
+          <p>Você escolhe o que quer, a gente cuida do resto. Sem cardápio confuso e sem preços absurdos.</p>
+        </div>
+        <div class="benefits">
+          <article><span>⚡</span><div><h3>Rápido de verdade</h3><p>Acompanhe seu pedido em tempo real.</p></div></article>
+          <article><span>♡</span><div><h3>Escolhas inteligentes</h3><p>Filtros para vegano, fit, leve e sem lactose.</p></div></article>
+          <article><span>R$</span><div><h3>Preço justo</h3><p>Opções a partir de R$ 12,90.</p></div></article>
+          <article><span>✓</span><div><h3>Compra segura</h3><p>Pagamento protegido e simples.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews">
+      <div class="container">
+        <div class="section-heading centered">
+          <span class="eyebrow">QUEM JÁ PEDIU</span>
+          <h2>Comida aprovada por quem entende.</h2>
+        </div>
+        <div class="review-grid">
+          <article><div class="stars">★★★★★</div><p>“Finalmente achei uma opção saudável que não custa uma fortuna. O bowl chegou perfeito.”</p><strong>Agatha Nunes</strong><small>Cliente Nutria</small></article>
+          <article><div class="stars">★★★★★</div><p>“O app é muito fácil de usar. Pedi um prato por R$ 19,90 e chegou antes do previsto.”</p><strong>Gustavo Henrique</strong><small>Cliente Nutria</small></article>
+          <article><div class="stars">★★★★★</div><p>“Gostei muito dos filtros. Achei exatamente o que queria e ainda usei um cupom.”</p><strong>Marina Silva</strong><small>Cliente Nutria</small></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div><a class="brand footer-brand" href="#"><span class="brand-mark">N</span><span>nutria</span></a><p>Comida gostosa, equilibrada e com preço justo para todos os dias.</p></div>
+      <div><h4>Navegação</h4><a href="#home">Início</a><a href="#restaurants">Restaurantes</a><a href="#offers">Ofertas</a></div>
+      <div><h4>Ajuda</h4><a href="#">Central de ajuda</a><a href="#">Termos e privacidade</a><a href="#">Fale conosco</a></div>
+      <div><h4>Baixe o app</h4><div class="app-buttons"><button> App Store</button><button>▶ Google Play</button></div></div>
+    </div>
+    <div class="container footer-bottom">© 2026 Nutria. Feito para facilitar sua rotina.</div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-head"><div><span class="eyebrow">SEU PEDIDO</span><h2>Sua cesta</h2></div><button class="close-btn" id="closeCart">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="coupon-row"><input id="couponInput" placeholder="Cupom de desconto"><button id="applyCoupon">Aplicar</button></div>
+      <div class="summary-row"><span>Subtotal</span><strong id="subtotal">R$ 0,00</strong></div>
+      <div class="summary-row"><span>Entrega</span><strong id="deliveryFee">R$ 4,90</strong></div>
+      <div class="summary-row total"><span>Total</span><strong id="total">R$ 0,00</strong></div>
+      <button class="checkout-btn" id="checkoutBtn">Ir para pagamento <span>→</span></button>
+      <small class="secure">🔒 Pagamento seguro</small>
+    </div>
+  </aside>
+
+  <div class="modal" id="productModal">
+    <div class="modal-card product-modal-card">
+      <button class="close-btn modal-close" data-close="productModal">×</button>
+      <img id="modalImage" src="" alt="">
+      <div class="modal-content">
+        <span class="pill" id="modalCategory"></span>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDescription"></p>
+        <div class="nutrition-row"><span>🔥 <b id="modalCalories"></b> kcal</span><span>⏱ <b id="modalTime"></b></span></div>
+        <div class="modal-buy"><strong id="modalPrice"></strong><button class="btn primary" id="modalAdd">Adicionar à cesta</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="loginModal">
+    <div class="modal-card small-modal">
+      <button class="close-btn modal-close" data-close="loginModal">×</button>
+      <span class="eyebrow">BEM-VINDO DE VOLTA</span>
+      <h2>Entre na Nutria</h2>
+      <p>Salve seus endereços, acompanhe pedidos e receba ofertas exclusivas.</p>
+      <input class="form-input" placeholder="Seu e-mail">
+      <input class="form-input" type="password" placeholder="Sua senha">
+      <button class="btn primary full">Entrar</button>
+      <div class="divider"><span>ou</span></div>
+      <button class="social-login">Continuar com Google</button>
+    </div>
+  </div>
+
+  <div class="modal" id="checkoutModal">
+    <div class="modal-card small-modal">
+      <button class="close-btn modal-close" data-close="checkoutModal">×</button>
+      <span class="eyebrow">FINALIZAR PEDIDO</span>
+      <h2>Quase lá! 🍽️</h2>
+      <div class="checkout-total"><span>Total do pedido</span><strong id="checkoutTotal">R$ 0,00</strong></div>
+      <input class="form-input" placeholder="Nome completo">
+      <input class="form-input" placeholder="Endereço de entrega">
+      <select class="form-input"><option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option></select>
+      <button class="btn primary full" id="confirmOrder">Confirmar pedido</button>
+      <small class="secure">🔒 Seus dados estão protegidos</small>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
